@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify Certificate - LASU-Blockchain_Portal</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#eef2f7;min-height:100vh;display:flex;flex-direction:column}
+  /* TOP BAR - kept your LASU header */
+  .topbar{background:#0a2a5e;color:#fff;padding:10px 22px;display:flex;justify-content:space-between;align-items:center}
+  .topbar-left{display:flex;align-items:center;gap:12px}
+  .topbar-left img{width:52px;height:52px;border-radius:50%;background:#fff;padding:3px}
+  .topbar-left h3{font-size:15px;line-height:1.2}
+  .topbar-left small{font-size:11px;color:#f5c518}
+  .topbar-right{display:flex;gap:8px;flex-wrap:wrap}
+  .topbar-right a{padding:8px 14px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:bold}
+  .btn-login{background:#fff;color:#003399}
+  .btn-issue{background:#FFCC00;color:#003399}
+  .btn-logout{background:#FF4444;color:#fff}
+  /* LAYOUT */
+  .layout{display:flex;flex:1}
+  /* SIDEBAR */
+  .sidebar{width:230px;background:#0a2a5e;color:#fff;padding:20px 0;flex-shrink:0}
+  .sidebar a{display:block;color:#dbeafe;padding:12px 22px;text-decoration:none;font-size:15px}
+  .sidebar a:hover,.sidebar a.active{background:#f5c518;color:#0a2a5e;font-weight:700;border-radius:0 20px 20px 0}
+  .sidebar .label{padding:10px 22px;font-size:12px;letter-spacing:1px;color:#93c5fd;text-transform:uppercase}
+  /* CENTER - MIDDLE OF PAGE */
+  .main{flex:1;display:flex;justify-content:center;align-items:center;padding:28px 18px}
+  .card{width:100%;max-width:900px;background:#fff;border-radius:18px;overflow:hidden;display:flex;box-shadow:0 12px 40px rgba(0,0,0,.18);min-height:520px}
+  /* LEFT - SPACER MIRROR */
+  .left{width:42%;background:linear-gradient(160deg,#0b5ed7,#0a2a5e);color:#fff;padding:36px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
+  .left::after{content:"";position:absolute;right:-45px;top:0;bottom:0;width:90px;background:#fff;border-radius:50% 0 0 50%;opacity:.12}
+  .left small{font-size:15px;opacity:.9}
+  .logo{width:78px;height:78px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:24px 0 10px;font-size:36px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .left h1{font-size:23px;line-height:1.2}
+  .left h1 span{color:#f5c518}
+  .left p{font-size:12.5px;line-height:1.6;opacity:.85;margin-top:16px;max-width:240px}
+  .left .credit{margin-top:auto;font-size:10px;letter-spacing:1px;opacity:.7}
+  /* RIGHT - FORM */
+  .right{flex:1;padding:32px 32px}
+  .right h2{text-align:center;font-size:21px;color:#003399;margin-bottom:4px}
+  .right p.sub{text-align:center;font-size:11px;color:#555;margin-bottom:20px}
+  label{font-size:13px;font-weight:700;color:#111;display:block;margin:14px 0 6px}
+  input{width:100%;padding:14px;border:2px solid #003399;border-radius:8px;font-size:15px;outline:none}
+  input:focus{border-color:#0b5ed7}
+  .verify-btn{width:100%;padding:13px;background:#003399;color:#fff;border:none;border-radius:20px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px}
+  .verify-btn:hover{background:#0b5ed7}
+  .valid{background:#d4edda;color:#155724;padding:15px;border-left:5px solid green;border-radius:8px;margin-top:20px;font-size:14px}
+  .invalid{background:#f8d7da;color:#721c24;padding:15px;border-left:5px solid red;border-radius:8px;margin-top:20px;font-size:14px}
+  .hash{font-size:11px;word-break:break-all;background:#eee;padding:10px;border-radius:6px;margin-top:10px}
+  .hash p{margin:4px 0}
+  footer{background:#0a2a5e;color:#cbd5e1;text-align:center;padding:13px;font-size:13px}
+  footer b{color:#fff} footer span{color:#f5c518}
+  @media(max-width:768px){.sidebar{display:none}.card{flex-direction:column}.left{width:100%;padding:26px}.left::after{display:none}.right{padding:24px 20px}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjaqY6uaLaBmWc2crnmDgFbUMbxlQcO5E7la8QKfpiVOmzhQxKRT-96mw&s=10" alt="LASU Logo">
+    <div><h3>LAGOS STATE UNIVERSITY</h3><small>LASU-Blockchain_Portal</small></div>
+  </div>
+  <div class="topbar-right">
+    {% if is_logged_in %}
+    <a href="/issue" class="btn-issue">Issue Certificate</a>
+    <a href="/logout" class="btn-logout">Logout</a>
+    {% else %}
+    <a href="/admin" class="btn-login">Admin Login</a>
+    <a href="/admin" class="btn-logout">Login to Issue</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="label">Menu</div>
+    <a href="/verify" class="active">✅ Verify Certificate</a>
+    <a href="/issue">📜 Issue Certificate</a>
+    <a href="/admin">🔐 Admin Login</a>
+    <a href="/register">📝 Create Account</a>
+    <div class="label">Account</div>
+    <a href="/logout">🚪 Logout</a>
+  </div>
+
+  <!-- CENTERED -->
+  <div class="main">
+    <div class="card">
+      <!-- LEFT -->
+      <div class="left">
+        <small>Welcome to</small>
+        <div class="logo">🔗</div>
+        <h1>LASU-<span>Blockchain_Portal</span></h1>
+        <p>Verify any LASU certificate instantly. Every certificate is hashed with SHA-256 and stored on the blockchain - tamper-proof and trusted.</p>
+        <div class="credit">OKENU LUKEBEST &nbsp;|&nbsp; 23400591514</div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="right">
+        <h2>Verify Certificate</h2>
+        <p class="sub">Okenu Lukebest Chimnoya - 23400591514 - Computer Science</p>
+        <form method="POST" style="display:flex;flex-direction:column;gap:10px">
+          <label>Certificate ID</label>
+          <input type="text" name="cert_id" placeholder="Enter Certificate ID e.g. LASU-CERT-23400591514" value="{{ cert_id_input }}" required>
+          <button type="submit" class="verify-btn">Verify on Blockchain</button>
+        </form>
+
+        {% if status=="VALID" %}
+        <div class="valid">
+          <h3>✅ VALID - Blockchain Verified</h3>
+          <p style="margin-top:8px"><strong>Name:</strong> {{ result.name }}</p>
+          <p><strong>Matric:</strong> {{ result.matric }}</p>
+          <div class="hash">
+            <p><strong>SHA-256:</strong> {{ result.sha256 }}</p>
+            <p><strong>IPFS:</strong> {{ result.ipfs }}</p>
+            <p><strong>Tx:</strong> {{ result.tx }}</p>
+          </div>
+        </div>
+        {% elif status=="INVALID" %}
+        <div class="invalid"><h3>❌ INVALID Certificate</h3><p style="margin-top:6px">{{ result.reason }}</p></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><b>Lagos State University</b> <span>|</span> LASU-Blockchain_Portal &copy; 2026 &nbsp;|&nbsp; Secure • Transparent • Verifiable</footer>
+
+</body>
+</html>

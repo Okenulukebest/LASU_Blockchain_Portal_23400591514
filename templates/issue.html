@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issue Certificate - LASU-Blockchain_Portal</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#eef2f7;min-height:100vh;display:flex;flex-direction:column}
+  .topbar{background:#0a2a5e;color:#fff;padding:10px 22px;display:flex;justify-content:space-between;align-items:center}
+  .topbar-left{display:flex;align-items:center;gap:12px}
+  .topbar-left img{width:52px;height:52px;border-radius:50%;background:#fff;padding:3px}
+  .topbar-left h3{font-size:15px;line-height:1.2}
+  .topbar-left small{font-size:11px;color:#f5c518}
+  .topbar-right{display:flex;gap:8px;flex-wrap:wrap}
+  .topbar-right a{padding:8px 14px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:bold}
+  .btn-verify{background:#fff;color:#003399}
+  .btn-logout{background:#FF4444;color:#fff}
+  .layout{display:flex;flex:1}
+  .sidebar{width:230px;background:#0a2a5e;color:#fff;padding:20px 0;flex-shrink:0}
+  .sidebar a{display:block;color:#dbeafe;padding:12px 22px;text-decoration:none;font-size:15px}
+  .sidebar a:hover,.sidebar a.active{background:#f5c518;color:#0a2a5e;font-weight:700;border-radius:0 20px 20px 0}
+  .sidebar .label{padding:10px 22px;font-size:12px;letter-spacing:1px;color:#93c5fd;text-transform:uppercase}
+  .main{flex:1;display:flex;justify-content:center;align-items:center;padding:28px 18px}
+  .card{width:100%;max-width:900px;background:#fff;border-radius:18px;overflow:hidden;display:flex;box-shadow:0 12px 40px rgba(0,0,0,.18);min-height:520px;border-top:6px solid #FFCC00}
+  .left{width:42%;background:linear-gradient(160deg,#0b5ed7,#0a2a5e);color:#fff;padding:36px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
+  .left::after{content:"";position:absolute;right:-45px;top:0;bottom:0;width:90px;background:#fff;border-radius:50% 0 0 50%;opacity:.12}
+  .left small{font-size:15px;opacity:.9}
+  .logo{width:78px;height:78px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:24px 0 10px;font-size:36px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .left h1{font-size:23px;line-height:1.2}
+  .left h1 span{color:#f5c518}
+  .left p{font-size:12.5px;line-height:1.6;opacity:.85;margin-top:16px;max-width:240px}
+  .left .credit{margin-top:auto;font-size:10px;letter-spacing:1px;opacity:.7}
+  .right{flex:1;padding:32px 32px}
+  .right h2{text-align:center;font-size:21px;color:#003399;margin-bottom:4px}
+  .right p.sub{text-align:center;font-size:11px;color:#555;margin-bottom:10px;line-height:1.5}
+  label{font-size:13px;font-weight:700;color:#003399;display:block;margin:14px 0 4px}
+  input{width:100%;padding:12px;border:2px solid #ccd6f6;border-radius:8px;font-size:14px;outline:none}
+  input:focus{border-color:#0b5ed7}
+  input[type=file]{padding:10px;background:#f8fafc}
+  .issue-btn{width:100%;padding:13px;background:#003399;color:#fff;border:none;border-radius:20px;font-size:15px;font-weight:700;cursor:pointer;margin-top:16px}
+  .issue-btn:hover{background:#0b5ed7}
+  .back{text-align:center;font-size:12px;margin-top:14px}
+  .back a{color:#003399;text-decoration:none;font-weight:700}
+  footer{background:#0a2a5e;color:#cbd5e1;text-align:center;padding:13px;font-size:13px}
+  footer b{color:#fff} footer span{color:#f5c518}
+  @media(max-width:768px){.sidebar{display:none}.card{flex-direction:column}.left{width:100%;padding:26px}.left::after{display:none}.right{padding:24px 20px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjaqY6uaLaBmWc2crnmDgFbUMbxlQcO5E7la8QKfpiVOmzhQxKRT-96mw&s=10" alt="LASU Logo">
+    <div><h3>LAGOS STATE UNIVERSITY</h3><small>LASU-Blockchain_Portal - Admin Only</small></div>
+  </div>
+  <div class="topbar-right">
+    <a href="/verify" class="btn-verify">Verify Portal</a>
+    <a href="/logout" class="btn-logout">Logout</a>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="label">Menu</div>
+    <a href="/issue" class="active">📜 Issue Certificate</a>
+    <a href="/verify">✅ Verify Certificate</a>
+    <a href="/admin">🔐 Admin Login</a>
+    <a href="/register">📝 Create Account</a>
+    <div class="label">Account</div>
+    <a href="/logout">🚪 Logout</a>
+  </div>
+
+  <div class="main">
+    <div class="card">
+      <div class="left">
+        <small>Welcome to</small>
+        <div class="logo">🔗</div>
+        <h1>LASU-<span>Blockchain_Portal</span></h1>
+        <p>Issue tamper-proof certificates. Upload the PDF, it is hashed with SHA-256, stored on blockchain and a QR code is generated for instant verification.</p>
+        <div class="credit">OKENU LUKEBEST &nbsp;|&nbsp; 23400591514</div>
+      </div>
+
+      <div class="right">
+        <h2>Issue Certificate</h2>
+        <p class="sub">Okenu Lukebest Chimnoya - 23400591514<br>Restricted Access - OTP Verified</p>
+        <form method="POST" enctype="multipart/form-data">
+          <label>Student Full Name</label>
+          <input type="text" name="name" placeholder="e.g. Okenu Lukebest Chimnoya" required>
+
+          <label>Matric Number</label>
+          <input type="text" name="matric" placeholder="e.g. 23400591514" required>
+
+          <label>Department</label>
+          <input type="text" name="dept" placeholder="e.g. Computer Science" required>
+
+          <label>Upload Certificate PDF</label>
+          <input type="file" name="certificate" accept=".pdf,.jpg,.png" required>
+
+          <button type="submit" class="issue-btn">Generate Blockchain Certificate + QR Code</button>
+        </form>
+        <p class="back"><a href="/verify">← Back to Verification</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><b>Lagos State University</b> <span>|</span> LASU-Blockchain_Portal &copy; 2026 &nbsp;|&nbsp; Secure • Transparent • Verifiable</footer>
+
+</body>
+</html>

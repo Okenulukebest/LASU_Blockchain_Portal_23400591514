@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login - LASU-Blockchain_Portal</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#eef2f7;min-height:100vh;display:flex;flex-direction:column}
+  .topbar{background:#0a2a5e;color:#fff;padding:10px 22px;display:flex;justify-content:space-between;align-items:center}
+  .topbar-left{display:flex;align-items:center;gap:12px}
+  .topbar-left img{width:52px;height:52px;border-radius:50%;background:#fff;padding:3px}
+  .topbar-left h3{font-size:15px;line-height:1.2}
+  .topbar-left small{font-size:11px;color:#f5c518}
+  .topbar-right{display:flex;gap:8px}
+  .topbar-right a{padding:8px 14px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:bold}
+  .btn-verify{background:#fff;color:#003399}
+  .btn-logout{background:#FF4444;color:#fff}
+  .layout{display:flex;flex:1}
+  .sidebar{width:230px;background:#0a2a5e;color:#fff;padding:20px 0;flex-shrink:0}
+  .sidebar a{display:block;color:#dbeafe;padding:12px 22px;text-decoration:none;font-size:15px}
+  .sidebar a:hover,.sidebar a.active{background:#f5c518;color:#0a2a5e;font-weight:700;border-radius:0 20px 20px 0}
+  .sidebar .label{padding:10px 22px;font-size:12px;letter-spacing:1px;color:#93c5fd;text-transform:uppercase}
+  .main{flex:1;display:flex;justify-content:center;align-items:center;padding:28px 18px}
+  .card{width:100%;max-width:900px;background:#fff;border-radius:18px;overflow:hidden;display:flex;box-shadow:0 12px 40px rgba(0,0,0,.18);min-height:520px;border-top:6px solid #FFCC00}
+  .left{width:42%;background:linear-gradient(160deg,#0b5ed7,#0a2a5e);color:#fff;padding:36px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
+  .left::after{content:"";position:absolute;right:-45px;top:0;bottom:0;width:90px;background:#fff;border-radius:50% 0 0 50%;opacity:.12}
+  .left small{font-size:15px;opacity:.9}
+  .logo{width:78px;height:78px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:24px 0 10px;font-size:36px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .left h1{font-size:23px;line-height:1.2}
+  .left h1 span{color:#f5c518}
+  .left p{font-size:12.5px;line-height:1.6;opacity:.85;margin-top:16px;max-width:240px}
+  .left .credit{margin-top:auto;font-size:10px;letter-spacing:1px;opacity:.7}
+  .right{flex:1;padding:32px 32px;text-align:center}
+  .right h2{font-size:21px;color:#003399;margin-bottom:4px}
+  .right p.sub{font-size:11px;color:#555;margin-bottom:14px}
+  .error{background:#f8d7da;color:#721c24;padding:10px;border-radius:8px;margin-bottom:10px;font-size:13px}
+  .success{background:#d4edda;color:#155724;padding:10px;border-radius:8px;margin-bottom:10px;font-size:12px;line-height:1.5}
+  label{display:block;text-align:left;font-size:13px;font-weight:700;color:#003399;margin:14px 0 4px}
+  input{width:100%;padding:12px;border:2px solid #ccd6f6;border-radius:8px;font-size:14px;outline:none}
+  input:focus{border-color:#0b5ed7}
+  input[readonly]{background:#f1f5f9}
+  button{padding:12px;width:100%;border:none;border-radius:20px;font-weight:700;cursor:pointer;margin-top:12px;font-size:15px}
+  .btn-primary{background:#003399;color:#fff}
+  .btn-gold{background:#FFCC00;color:#003399}
+  .links{margin-top:15px;font-size:11px}
+  .links a{color:#003399;text-decoration:none}
+  .links a.red{color:red}
+  footer{background:#0a2a5e;color:#cbd5e1;text-align:center;padding:13px;font-size:13px}
+  footer b{color:#fff} footer span{color:#f5c518}
+  @media(max-width:768px){.sidebar{display:none}.card{flex-direction:column}.left{width:100%;padding:26px}.left::after{display:none}.right{padding:24px 20px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjaqY6uaLaBmWc2crnmDgFbUMbxlQcO5E7la8QKfpiVOmzhQxKRT-96mw&s=10" alt="LASU Logo">
+    <div><h3>LAGOS STATE UNIVERSITY</h3><small>LASU-Blockchain_Portal - 2FA Secured</small></div>
+  </div>
+  <div class="topbar-right">
+    <a href="/verify" class="btn-verify">Verify Portal</a>
+    <a href="/logout" class="btn-logout">Logout</a>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="label">Menu</div>
+    <a href="/admin" class="active">🔐 Admin Login</a>
+    <a href="/issue">📜 Issue Certificate</a>
+    <a href="/verify">✅ Verify Certificate</a>
+    <a href="/register">📝 Create Account</a>
+    <div class="label">Account</div>
+    <a href="/logout">🚪 Logout</a>
+  </div>
+
+  <div class="main">
+    <div class="card">
+      <div class="left">
+        <small>Welcome to</small>
+        <div class="logo">🔗</div>
+        <h1>LASU-<span>Blockchain_Portal</span></h1>
+        <p>Admin only. 2FA secured with OTP. Only verified admins can issue blockchain certificates - to prevent fake certificates.</p>
+        <div class="credit">OKENU LUKEBEST &nbsp;|&nbsp; 23400591514</div>
+      </div>
+
+      <div class="right">
+        <h2>Admin Login</h2>
+        <p class="sub">Okenu Lukebest Chimnoya - 23400591514</p>
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+        {% if otp_sent %}<div class="success">OTP has been sent to <strong>{{ phone }}</strong><br>Check your <strong>terminal/console</strong> for code<br>Do not share this code</div>{% endif %}
+
+        <form method="POST">
+          <label>Admin Email</label>
+          <input type="email" name="email" placeholder="Admin Email" value="{{ email if email else 'admin@lasu.edu.ng' }}" required {% if otp_sent %}readonly{% endif %}>
+
+          <label>Phone Number</label>
+          <input type="tel" name="phone" placeholder="Phone Number e.g. 08012345678" value="{{ phone }}" required {% if otp_sent %}readonly{% endif %}>
+
+          {% if not otp_sent %}
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Password" value="admin123" required>
+          <button type="submit" name="action" value="send_otp" class="btn-primary">Send OTP to Phone</button>
+          {% endif %}
+
+          {% if otp_sent %}
+          <div style="margin-top:15px;border-top:1px dashed #003399;padding-top:15px">
+            <label style="text-align:center">Enter 6-Digit OTP from Terminal</label>
+            <input type="text" name="otp" placeholder="Enter OTP from terminal" maxlength="6" required autofocus>
+            <button type="submit" name="action" value="verify_otp" class="btn-gold">Verify OTP & Login</button>
+            <a href="/admin" style="font-size:12px;display:block;margin-top:10px">Wrong number? Start again</a>
+          </div>
+          {% endif %}
+        </form>
+
+        <p class="links"><a href="/verify">Back to Verification Portal</a> | <a href="/logout" class="red">Logout</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><b>Lagos State University</b> <span>|</span> LASU-Blockchain_Portal &copy; 2026 &nbsp;|&nbsp; Secure • Transparent • Verifiable</footer>
+
+</body>
+</html>

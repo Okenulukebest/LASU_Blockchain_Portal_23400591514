@@ -1,0 +1,32 @@
+{
+    "LASU-CERT-23400591514": {
+        "name": "Okenu Lukebest Chimnoya",
+        "matric": "23400591514",
+        "dept": "Computer Science",
+        "sha256": "f0dba4cd9728bc9cb8aee8f521bcb237e540b62a85c67ea487a27877370fe09e",
+        "ipfs": "QmXoy9f0dba4cd97",
+        "tx": "0xf0dba4cd9728bc9cb8aee8f521bcb237e540b62a",
+        "date": "26 September 2026 10:12 UTC",
+        "status": "ACTIVE"
+    },
+    "LASU-CERT-23400591513": {
+        "name": "Dr. Oloyede",
+        "matric": "23400591513",
+        "dept": "Computer Science",
+        "sha256": "f0dba4cd9728bc9cb8aee8f521bcb237e540b62a85c67ea487a27877370fe09e",
+        "ipfs": "QmXoy9f0dba4cd97",
+        "tx": "0xf0dba4cd9728bc9cb8aee8f521bcb237e540b62a",
+        "date": "26 September 2026 10:15 UTC",
+        "status": "ACTIVE"
+    },
+    "LASU-CERT-1234": {
+        "name": "Omowummi",
+        "matric": "1234",
+        "dept": "Computer Science",
+        "sha256": "6f7d2e331db8bf97c274943df3bd6ccbdfd6e0996d6422197365558f6752a399",
+        "ipfs": "QmXoy96f7d2e331d",
+        "tx": "0x6f7d2e331db8bf97c274943df3bd6ccbdfd6e099",
+        "date": "22 October 2026 21:32 UTC",
+        "status": "ACTIVE"
+    }
+}
